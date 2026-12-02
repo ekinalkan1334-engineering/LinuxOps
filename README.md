@@ -2,7 +2,7 @@
 
 An individual engineering project that simulates the day-to-day responsibilities of a Junior Cloud Engineer: building, securing, deploying, monitoring, and troubleshooting a Linux server from scratch.
 
-> **Project status:** Sprint 1 and Sprint 2 hands-on work and documentation have been completed. Sprint 1 covered Linux fundamentals, user and permission management, and system information scripting. Sprint 2 covered networking fundamentals, SSH key-based authentication, UFW firewall configuration, Nginx installation, and HTTP connectivity tests. Evidence screenshots and sprint reports are maintained in the repository. Sprint 3 and Sprint 4 are planned and have not started. No unverified work is presented as completed.
+> **Project status:** Sprints 1, 2, and 3 have been completed. The project now includes Linux server administration, secure SSH access, UFW firewall configuration, Nginx reverse proxy, a FastAPI application, and systemd service management. Sprint 4 will focus on monitoring and incident response. All completed work is supported by technical documentation and evidence screenshots.
 
 ## Table of Contents
 
@@ -34,19 +34,18 @@ An individual engineering project that simulates the day-to-day responsibilities
 | Duration | 4 weeks (4 sprints) |
 | Operating system | Ubuntu Server 24.04.5 LTS |
 | Virtualization | Oracle VirtualBox |
-| Application | Python + FastAPI (planned) |
-| Web server | Nginx |
+| Application | Python + FastAPI |
+| Web server / reverse proxy | Nginx |
+| Service management | systemd |
 | Firewall | UFW |
 | Automation | Bash |
 | Version control | Git and GitHub |
 
-LinuxOps covers the lifecycle of a small Linux-hosted service. The project includes Linux server installation, user and permission management, networking fundamentals, SSH access, firewall configuration, web server installation, Bash scripting, and system monitoring.
+LinuxOps covers the lifecycle of a small Linux-hosted service. The project includes Linux server installation, user and permission management, networking fundamentals, secure SSH access, firewall configuration, web server setup, application deployment, and system service management.
 
-The project is developed incrementally. Each sprint includes practical work, verification, evidence, and technical documentation.
+The project is developed incrementally. Each sprint includes practical implementation, verification, evidence, and technical documentation.
 
-Sprint 1 established the Linux environment and administration fundamentals. Sprint 2 extended the environment with network configuration, secure SSH access, firewall rules, and Nginx HTTP connectivity tests.
-
-Future sprints will introduce a FastAPI application, systemd service management, Nginx reverse proxy configuration, monitoring, and incident response exercises.
+Sprints 1, 2, and 3 have established the Linux environment, secured network access, and deployed a FastAPI application behind an Nginx reverse proxy. Sprint 4 will extend the environment with monitoring and controlled incident response exercises.
 
 ## Project Objectives
 
@@ -57,11 +56,10 @@ Future sprints will introduce a FastAPI application, systemd service management,
 - Learn IP addressing, DNS, TCP/UDP, and port management.
 - Configure SSH remote access and key-based authentication.
 - Understand NAT and Bridged networking in VirtualBox.
-- Configure the UFW firewall.
-- Install and test Nginx.
+- Configure and test the UFW firewall.
+- Install and configure Nginx as a reverse proxy.
 - Deploy a FastAPI application using a Python virtual environment.
 - Manage application services using systemd.
-- Configure Nginx as a reverse proxy.
 - Monitor server resources and analyze logs.
 - Practice incident response and troubleshooting.
 - Produce professional technical documentation.
@@ -70,50 +68,60 @@ Future sprints will introduce a FastAPI application, systemd service management,
 
 ### Current Environment
 
-The current environment consists of a Windows host running an Ubuntu Server virtual machine through VirtualBox using NAT networking.
+The environment consists of a Windows 11 host running an Ubuntu Server virtual machine through VirtualBox using NAT networking.
 
 ```text
-Windows Host
-    |
-    | VirtualBox NAT
-    |
-    |-- Host port 2222 -> Guest port 22 (SSH)
-    |
-    |-- Host port 8080 -> Guest port 80 (HTTP)
-    |
-    v
+Windows 11 Host
+      |
+      | VirtualBox NAT
+      |
+      |-- Host port 2222 -> Guest port 22 (SSH)
+      |
+      |-- Host port 8080 -> Guest port 80 (HTTP)
+      |
+      v
 Ubuntu Server 24.04.5 LTS
-    |
-    |-- OpenSSH Server
-    |-- SSH key-based authentication
-    |-- UFW Firewall
-    |-- Nginx Web Server
-    |-- deploy user
-    |-- Linux administration tools
-    |-- Bash system information script
+      |
+      |-- OpenSSH Server
+      |-- SSH key-based authentication
+      |-- UFW Firewall
+      |-- Nginx Reverse Proxy
+      |-- FastAPI Application
+      |-- systemd Service
+      |-- deploy service user
+      |-- Bash system information script
+      |
+      v
+FastAPI: 127.0.0.1:8000
 ```
 
-The Nginx default welcome page is accessible through the configured HTTP port forwarding. SSH access has been tested using public-key authentication.
-
-### Planned Application Architecture
+### Application Request Flow
 
 ```text
-Client
-  |
-  | HTTP
-  v
-Nginx (Reverse Proxy)
-  |
-  | Proxy to 127.0.0.1:8000
-  v
+Windows Host / Client
+        |
+        | HTTP
+        v
+VirtualBox NAT
+Host port 8080 -> Guest port 80
+        |
+        v
+Nginx
+Port 80
+        |
+        | Reverse Proxy
+        v
 FastAPI Application
-  |
-  | Managed by systemd
-  v
+127.0.0.1:8000
+        |
+        | Managed by systemd
+        v
 Ubuntu Server
 ```
 
-The application architecture above represents the planned Sprint 3 design. FastAPI deployment, systemd service configuration, and Nginx reverse proxy configuration have not yet been implemented.
+Nginx receives HTTP requests on port 80 and forwards them to the FastAPI application listening on `127.0.0.1:8000`.
+
+The application is managed by systemd and runs under the dedicated non-root `deploy` account.
 
 ## Tech Stack
 
@@ -125,28 +133,32 @@ The application architecture above represents the planned Sprint 3 design. FastA
 | SSH authentication | Ed25519 public-key authentication | Tested |
 | Networking | VirtualBox NAT, IP, TCP, DNS | Practiced |
 | Firewall | UFW | Configured and tested |
-| Web server | Nginx | Installed and tested |
+| Web server / reverse proxy | Nginx | Configured and tested |
+| Application | Python, FastAPI | Deployed |
+| Python environment | venv | Implemented |
+| Service management | systemd | Configured and tested |
 | Shell | Bash | Implemented |
 | Automation | Bash scripting | Implemented |
 | System monitoring | top, ps, df, free | Practiced |
 | Networking tools | ip, ss, curl | Practiced |
-| Application | Python, FastAPI | Planned |
-| Service management | systemd | Planned for application deployment |
 | Version control | Git, GitHub | Implemented |
 | Documentation | Markdown | Implemented |
 
 ## Project Structure
 
-The repository separates scripts, documentation, templates, and evidence.
+The repository separates application code, configuration examples, documentation, scripts, and evidence.
 
 ```text
 LinuxOps/
 ├── README.md
 ├── .gitattributes
 ├── .gitignore
-├── scripts/
-│   └── sysinfo.sh
+├── app/
+│   ├── main.py
+│   └── requirements.txt
 ├── docs/
+│   ├── architecture/
+│   │   └── vm-environment.md
 │   ├── guides/
 │   │   └── installation-guide.md
 │   ├── reference/
@@ -154,7 +166,8 @@ LinuxOps/
 │   ├── sprints/
 │   │   ├── sprint-01-linux-fundamentals.md
 │   │   ├── sprint-01-troubleshooting-log.md
-│   │   └── sprint-02-networking-security.md
+│   │   ├── sprint-02-networking-security.md
+│   │   └── sprint-03-application-deployment.md
 │   └── templates/
 │       ├── command-reference.md
 │       ├── incident-report.md
@@ -162,40 +175,40 @@ LinuxOps/
 │       ├── sprint-report.md
 │       ├── test-report.md
 │       └── troubleshooting-log.md
-└── evidence/
-    ├── sprint-01/
-    │   ├── 02-network.png
-    │   ├── 03-network-routing.png
-    │   ├── 04-system-information-script.png
-    │   ├── 05-ssh-connection.png
-    │   ├── 06-user-permissions.png
-    │   └── 07-linux-commands.png
-    └── sprint-02/
-        ├── 01-ssh-key-authentication.png
-        ├── 02-ufw-firewall-rules.png
-        ├── 03-nginx-service-status.png
-        ├── 04-nginx-listening-port.png
-        ├── 05-nginx-local-http-test.png
-        ├── 06-windows-to-nginx-http.png
-        └── 07-ufw-blocked-port-8081.png
+├── evidence/
+│   ├── sprint-01/
+│   ├── sprint-02/
+│   └── sprint-03/
+├── nginx/
+│   └── linuxops-api
+├── scripts/
+│   └── sysinfo.sh
+└── systemd/
+    └── linuxops-api.service
 ```
-
-Additional directories such as `app/`, `config/`, and `tests/` will be introduced when required by the corresponding sprint.
 
 ## Sprint Roadmap
 
 | Sprint | Focus | Key Deliverables | Status |
 |---|---|---|---|
-| 1 | Linux Fundamentals | Ubuntu setup, installation guide, command reference, user and permission management, system information script, evidence | Completed |
-| 2 | Networking and Security | Network concepts, SSH key authentication, UFW configuration, Nginx installation, HTTP and port tests, sprint report, evidence | Completed |
-| 3 | Deployment and Service Management | FastAPI application, systemd service, Nginx reverse proxy, deployment guide, endpoint tests | Not started |
-| 4 | Monitoring and Incident Response | Monitoring script, three incident reports, final architecture, demonstration evidence, lessons learned | Not started |
-
-Each sprint builds on the previous one.
+| 1 | Linux Fundamentals | Ubuntu setup, user and permission management, Bash system information script, documentation and evidence | Completed |
+| 2 | Networking and Security | SSH key authentication, UFW firewall, Nginx installation, HTTP and port tests, documentation and evidence | Completed |
+| 3 | Deployment and Service Management | FastAPI application, Python virtual environment, systemd service, Nginx reverse proxy, endpoint tests and reboot verification | Completed |
+| 4 | Monitoring and Incident Response | Monitoring script, three incident reports, final architecture, demonstration evidence and lessons learned | Not started |
 
 ### Sprint 1 — Linux Fundamentals
 
-The first sprint established the Ubuntu Server environment and covered Linux administration fundamentals, user and group management, filesystem permissions, basic networking inspection, and Bash scripting.
+The first sprint established the Ubuntu Server environment and covered Linux administration fundamentals.
+
+Completed activities included:
+
+- Ubuntu Server installation and initial configuration.
+- User and group management.
+- Filesystem permissions and ownership.
+- Basic process and resource inspection.
+- Network interface and routing inspection.
+- Bash system information script.
+- SSH connectivity verification.
 
 Documentation:
 - [Sprint 1 Report](docs/sprints/sprint-01-linux-fundamentals.md)
@@ -203,12 +216,12 @@ Documentation:
 
 ### Sprint 2 — Networking and Security
 
-The second sprint focused on networking and basic server security.
+The second sprint focused on networking fundamentals and server security.
 
-Completed activities:
+Completed activities included:
 
 - Studied IP addressing, DNS, TCP/UDP, localhost, NAT, and Bridged networking.
-- Configured SSH public-key authentication.
+- Configured SSH public-key authentication using Ed25519.
 - Verified SSH access without password authentication.
 - Configured UFW default incoming and outgoing policies.
 - Allowed SSH (22/tcp) and HTTP (80/tcp).
@@ -221,28 +234,43 @@ Completed activities:
 Documentation:
 - [Sprint 2 Report](docs/sprints/sprint-02-networking-security.md)
 
-Evidence:
-- [Sprint 2 Evidence Directory](evidence/sprint-02/)
+Architecture documentation:
+- [Virtual Machine Environment](docs/architecture/vm-environment.md)
 
 ### Sprint 3 — Deployment and Service Management
 
-Planned activities:
+The third sprint focused on deploying and managing a Python web application.
 
-- Create a Python virtual environment.
-- Develop a FastAPI application.
-- Configure a dedicated non-root application service account.
-- Create a systemd service unit.
-- Configure Nginx as a reverse proxy to the locally bound FastAPI application.
-- Implement `GET /health` and `GET /info` endpoints.
-- Verify service startup and persistence after reboot.
-- Document deployment and verification procedures.
+Completed activities included:
+
+- Created a Python virtual environment.
+- Developed a FastAPI application.
+- Implemented `GET /health` and `GET /info` endpoints.
+- Configured the application to run under the dedicated non-root `deploy` account.
+- Created and enabled a systemd service.
+- Verified automatic service restart behavior.
+- Configured Nginx as a reverse proxy to `127.0.0.1:8000`.
+- Verified HTTP responses through Nginx from the Windows host.
+- Rebooted the virtual machine and verified that the application service started automatically.
+- Inspected application logs using `journalctl`.
+
+Documentation:
+- [Sprint 3 Report](docs/sprints/sprint-03-application-deployment.md)
+
+Configuration files:
+- [systemd Service](systemd/linuxops-api.service)
+- [Nginx Configuration](nginx/linuxops-api)
+
+Evidence:
+- [Sprint 3 Evidence Directory](evidence/sprint-03/)
 
 ### Sprint 4 — Monitoring and Incident Response
 
 Planned activities:
 
 - Extend Bash monitoring scripts.
-- Monitor system resources and service health.
+- Monitor CPU, memory, and disk usage.
+- Check application and system service health.
 - Inspect system and application logs.
 - Perform controlled incident scenarios.
 - Document recovery procedures and lessons learned.
@@ -260,7 +288,7 @@ Expected requirements:
 
 - A host computer capable of running VirtualBox.
 - Oracle VirtualBox.
-- Ubuntu Server 24.04.5 LTS installation ISO.
+- Ubuntu Server 24.04.5 LTS.
 - A GitHub account.
 - Git installed on the host computer.
 - Basic terminal access.
@@ -286,10 +314,10 @@ The installation guide covers virtual machine creation, Ubuntu Server installati
 
 ## Configuration
 
-Current configuration and administration activities include:
+The project environment includes:
 
 - Ubuntu Server initial setup.
-- Dedicated `deploy` user creation.
+- Dedicated `deploy` user.
 - User and group verification.
 - Directory ownership and permission management.
 - OpenSSH service activation.
@@ -298,6 +326,9 @@ Current configuration and administration activities include:
 - SSH Ed25519 public-key authentication.
 - UFW firewall activation and rule configuration.
 - Nginx installation and service activation.
+- FastAPI application deployment.
+- systemd service configuration.
+- Nginx reverse proxy configuration.
 
 ### Firewall Configuration
 
@@ -316,14 +347,22 @@ A controlled test on TCP port 8081 confirmed that incoming traffic to a non-allo
 
 ### Nginx Configuration
 
-Nginx is installed and enabled as a systemd service.
+Nginx is configured as a reverse proxy.
 
-The default Nginx welcome page was successfully accessed:
+- Listens on port 80.
+- Forwards incoming requests to `127.0.0.1:8000`.
+- Passes relevant HTTP headers to the FastAPI application.
 
-- Locally from Ubuntu Server.
-- From the Windows host through VirtualBox NAT port forwarding.
+### Application Configuration
 
-Nginx is currently serving its default page. Reverse proxy configuration is planned for Sprint 3.
+The FastAPI application exposes:
+
+| Endpoint | Purpose |
+|---|---|
+| `GET /health` | Returns application health status |
+| `GET /info` | Returns application name, version, and Python version |
+
+The application listens on `127.0.0.1:8000` and is managed by systemd.
 
 ### Repository Security Rules
 
@@ -334,25 +373,22 @@ Nginx is currently serving its default page. Reverse proxy configuration is plan
 
 ## Deployment
 
-The complete application deployment procedure is planned for Sprint 3.
+The FastAPI application is deployed on Ubuntu Server using a Python virtual environment.
 
-Planned scope:
+Deployment components:
 
-- Python virtual environment.
-- FastAPI application.
-- Dedicated non-root application service account.
-- systemd service configuration.
-- Nginx reverse proxy.
-- `GET /health` and `GET /info` endpoints.
-- Automatic service startup after reboot.
+- Python virtual environment under `/opt/linuxops-api/.venv`.
+- Application directory under `/opt/linuxops-api`.
+- Dedicated non-root `deploy` service account.
+- systemd service named `linuxops-api`.
+- Uvicorn application server bound to `127.0.0.1:8000`.
+- Nginx reverse proxy listening on port 80.
 
-No application deployment is currently claimed as completed.
+The systemd service is configured to restart the application when it exits unsuccessfully and to start automatically during system boot.
 
 ## Verification and Testing
 
 ### Sprint 1 Verification
-
-Sprint 1 verification included:
 
 - Ubuntu Server environment inspection.
 - Hostname and operating system verification.
@@ -365,8 +401,6 @@ Sprint 1 verification included:
 
 ### Sprint 2 Verification
 
-Sprint 2 verification included:
-
 - SSH public-key authentication without password authentication.
 - SSH connectivity after enabling UFW.
 - UFW rule and default policy inspection.
@@ -376,6 +410,18 @@ Sprint 2 verification included:
 - Windows-to-VM HTTP connectivity verification.
 - Controlled blocked-port test on TCP 8081.
 - UFW kernel log inspection using `journalctl`.
+
+### Sprint 3 Verification
+
+- FastAPI `/health` endpoint returned HTTP 200.
+- FastAPI `/info` endpoint returned HTTP 200.
+- systemd service status verified as active and enabled.
+- Application restart behavior tested.
+- Nginx configuration syntax verified using `nginx -t`.
+- HTTP requests successfully forwarded by Nginx to FastAPI.
+- Windows host successfully accessed the API through port 8080.
+- Virtual machine rebooted and automatic application service startup verified.
+- Application logs inspected using `journalctl`.
 
 Useful commands used throughout the project include:
 
@@ -396,12 +442,12 @@ ss -tln
 ss -tulpn
 systemctl status ssh
 systemctl status nginx
+systemctl status linuxops-api
 ufw status verbose
-curl -I http://127.0.0.1
-journalctl -k
+curl -i http://127.0.0.1/health
+curl -i http://127.0.0.1/info
+journalctl -u linuxops-api -n 30 --no-pager
 ```
-
-Sprint 3 will introduce FastAPI endpoint tests, Nginx reverse proxy verification, and reboot persistence tests.
 
 ## Monitoring
 
@@ -444,25 +490,26 @@ Available documentation:
 
 - [Sprint 1 Troubleshooting Log](docs/sprints/sprint-01-troubleshooting-log.md)
 - [Sprint 2 Networking and Security Report](docs/sprints/sprint-02-networking-security.md)
+- [Sprint 3 Application Deployment Report](docs/sprints/sprint-03-application-deployment.md)
 
-Sprint 2 included troubleshooting and verification of SSH access, VirtualBox NAT port forwarding, HTTP connectivity, and UFW blocked traffic.
+Sprint 3 included troubleshooting the missing Python virtual environment package, verifying systemd restart behavior, and checking application startup after a virtual machine reboot.
 
-Sprint 4 will introduce detailed incident reports covering service failures, port conflicts, and reverse proxy or firewall configuration problems.
+Sprint 4 will introduce controlled incident reports covering service failures, port conflicts, and reverse proxy or firewall configuration problems.
 
 ## Security Considerations
 
 The project follows these security principles:
 
 - Least privilege for users and services.
+- Dedicated non-root application service account.
 - Appropriate file and directory permissions.
 - SSH key-based authentication.
 - Default-deny incoming firewall policy.
 - Allow only required network ports.
+- Application bound to localhost behind Nginx.
 - No passwords, private keys, tokens, or secrets in the repository.
 - Separation of example configuration and sensitive local configuration.
 - Verification of firewall behavior through controlled tests.
-
-The application-specific service account and systemd security configuration will be addressed in Sprint 3.
 
 ## Known Limitations
 
@@ -470,9 +517,8 @@ The application-specific service account and systemd security configuration will
 - The project does not demonstrate production readiness.
 - No external load or performance testing has been conducted.
 - Public cloud deployment is outside the current required scope.
-- Nginx currently serves its default welcome page; reverse proxy configuration is not yet implemented.
-- FastAPI application deployment and systemd application service management are planned for Sprint 3.
-- Monitoring extensions and incident response exercises are planned for Sprint 4.
+- The application currently uses HTTP; TLS configuration is outside the completed sprint scope.
+- Monitoring extensions and incident response exercises remain planned for Sprint 4.
 
 Additional limitations discovered during the project will be documented here.
 
@@ -501,6 +547,7 @@ docs(sprint-1): add installation guide
 docs(sprint-2): document networking and security
 feat(scripts): add system information script
 feat(app): add health endpoint
+feat(deployment): configure systemd and nginx
 ```
 
 All project changes should reflect work that has actually been implemented and verified. Screenshots, command outputs, and test results should be linked to the relevant sprint documentation.
