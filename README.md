@@ -2,7 +2,7 @@
 
 An individual engineering project that simulates the day-to-day responsibilities of a Junior Cloud Engineer: building, securing, deploying, monitoring, and troubleshooting a Linux server from scratch.
 
-> **Project status:** Sprints 1, 2, and 3 have been completed. The project now includes Linux server administration, secure SSH access, UFW firewall configuration, Nginx reverse proxy, a FastAPI application, and systemd service management. Sprint 4 will focus on monitoring and incident response. All completed work is supported by technical documentation and evidence screenshots.
+> **Project status:** Sprints 1, 2, 3, and 4 have been completed. The project includes Linux server administration, secure SSH access, UFW firewall configuration, Nginx reverse proxy, a FastAPI application, systemd service management, system monitoring, and incident response exercises. All completed work is supported by technical documentation and evidence screenshots.
 
 ## Table of Contents
 
@@ -45,7 +45,7 @@ LinuxOps covers the lifecycle of a small Linux-hosted service. The project inclu
 
 The project is developed incrementally. Each sprint includes practical implementation, verification, evidence, and technical documentation.
 
-Sprints 1, 2, and 3 have established the Linux environment, secured network access, and deployed a FastAPI application behind an Nginx reverse proxy. Sprint 4 will extend the environment with monitoring and controlled incident response exercises.
+Sprints 1, 2, and 3 established the Linux environment, secured network access, and deployed a FastAPI application behind an Nginx reverse proxy. Sprint 4 added resource monitoring, service health checks, log inspection, incident detection, and manual recovery exercises.
 
 ## Project Objectives
 
@@ -266,21 +266,33 @@ Evidence:
 
 ### Sprint 4 — Monitoring and Incident Response
 
-Planned activities:
+Sprint 4 focused on monitoring Linux server resources, checking service health, inspecting logs, and practicing incident response.
 
-- Extend Bash monitoring scripts.
-- Monitor CPU, memory, and disk usage.
-- Check application and system service health.
-- Inspect system and application logs.
-- Perform controlled incident scenarios.
-- Document recovery procedures and lessons learned.
-- Produce final architecture documentation.
+Completed activities:
 
-Required incident scenarios:
+- Created and tested `scripts/monitor.sh`.
+- Monitored CPU load, memory, and disk usage.
+- Checked Nginx and linuxops-api service health.
+- Inspected application and web server logs using `journalctl`.
+- Simulated an API service outage and verified the HTTP 502 response.
+- Manually recovered the API service and verified HTTP 200.
+- Simulated an Nginx outage and verified connection refusal.
+- Manually recovered Nginx and verified HTTP 200.
+- Documented incident procedures and collected ten evidence screenshots.
 
-- A stopped service.
-- A port conflict.
-- A misconfigured reverse proxy or firewall.
+Incident scenarios not performed:
+
+- Port conflict.
+- Misconfigured reverse proxy or firewall.
+
+Documentation:
+- [Sprint 4 Report](docs/sprints/sprint-04-monitoring-incident-response.md)
+
+Evidence:
+- [Sprint 4 Evidence Directory](evidence/sprint-04/)
+
+Monitoring script:
+- [System Health Monitoring Script](scripts/monitor.sh)
 
 ## Prerequisites
 
@@ -423,6 +435,17 @@ The systemd service is configured to restart the application when it exits unsuc
 - Virtual machine rebooted and automatic application service startup verified.
 - Application logs inspected using `journalctl`.
 
+### Sprint 4 Verification
+
+- CPU load, memory, and disk usage inspected.
+- Nginx and linuxops-api service health verified.
+- Application and web server logs inspected.
+- API outage detected through an HTTP 502 response and manually recovered.
+- Nginx outage detected through connection refusal and manually recovered.
+- Both services verified as active after recovery.
+- Monitoring script executed successfully.
+- Ten evidence screenshots collected.
+
 Useful commands used throughout the project include:
 
 ```bash
@@ -474,7 +497,7 @@ chmod +x scripts/sysinfo.sh
 
 Sprint 4 will extend monitoring with service health checks, resource thresholds, log inspection, and incident monitoring.
 
-Planned tools:
+Tools used:
 
 - `journalctl`
 - `systemctl`
@@ -491,6 +514,7 @@ Available documentation:
 - [Sprint 1 Troubleshooting Log](docs/sprints/sprint-01-troubleshooting-log.md)
 - [Sprint 2 Networking and Security Report](docs/sprints/sprint-02-networking-security.md)
 - [Sprint 3 Application Deployment Report](docs/sprints/sprint-03-application-deployment.md)
+- [Sprint 4 Monitoring and Incident Response Report](docs/sprints/sprint-04-monitoring-incident-response.md)
 
 Sprint 3 included troubleshooting the missing Python virtual environment package, verifying systemd restart behavior, and checking application startup after a virtual machine reboot.
 
@@ -518,7 +542,7 @@ The project follows these security principles:
 - No external load or performance testing has been conducted.
 - Public cloud deployment is outside the current required scope.
 - The application currently uses HTTP; TLS configuration is outside the completed sprint scope.
-- Monitoring extensions and incident response exercises remain planned for Sprint 4.
+- Automated monitoring alerts and automated incident remediation have not been implemented.
 
 Additional limitations discovered during the project will be documented here.
 
