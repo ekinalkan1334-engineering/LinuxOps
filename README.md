@@ -89,7 +89,7 @@ Ubuntu Server 24.04.5 LTS
       |-- FastAPI Application
       |-- systemd Service
       |-- deploy service user
-      |-- Bash system information script
+      |-- Bash system information and monitoring scripts
       |
       v
 FastAPI: 127.0.0.1:8000
@@ -167,7 +167,8 @@ LinuxOps/
 │   │   ├── sprint-01-linux-fundamentals.md
 │   │   ├── sprint-01-troubleshooting-log.md
 │   │   ├── sprint-02-networking-security.md
-│   │   └── sprint-03-application-deployment.md
+│   │   ├── sprint-03-application-deployment.md
+│   │   └── sprint-04-monitoring-incident-response.md
 │   └── templates/
 │       ├── command-reference.md
 │       ├── incident-report.md
@@ -178,10 +179,12 @@ LinuxOps/
 ├── evidence/
 │   ├── sprint-01/
 │   ├── sprint-02/
-│   └── sprint-03/
+│   ├── sprint-03/
+│   └── sprint-04/
 ├── nginx/
 │   └── linuxops-api
 ├── scripts/
+│   ├── monitor.sh
 │   └── sysinfo.sh
 └── systemd/
     └── linuxops-api.service
@@ -194,7 +197,7 @@ LinuxOps/
 | 1 | Linux Fundamentals | Ubuntu setup, user and permission management, Bash system information script, documentation and evidence | Completed |
 | 2 | Networking and Security | SSH key authentication, UFW firewall, Nginx installation, HTTP and port tests, documentation and evidence | Completed |
 | 3 | Deployment and Service Management | FastAPI application, Python virtual environment, systemd service, Nginx reverse proxy, endpoint tests and reboot verification | Completed |
-| 4 | Monitoring and Incident Response | Monitoring script, three incident reports, final architecture, demonstration evidence and lessons learned | Not started |
+| 4 | Monitoring and Incident Response | Monitoring script, two incident scenarios (API and Nginx outage), log inspection, evidence and lessons learned | Completed |
 
 ### Sprint 1 — Linux Fundamentals
 
@@ -488,14 +491,14 @@ The `scripts/sysinfo.sh` script displays:
 
 The script was executed successfully in the Ubuntu Server environment.
 
-To run it from the repository root:
+Sprint 4 extended monitoring with the `scripts/monitor.sh` script, which reports CPU load, memory and disk usage, and the health of the Nginx and linuxops-api services.
+
+Both scripts are stored in the repository as executable files. To run them from the repository root:
 
 ```bash
-chmod +x scripts/sysinfo.sh
 ./scripts/sysinfo.sh
+./scripts/monitor.sh
 ```
-
-Sprint 4 will extend monitoring with service health checks, resource thresholds, log inspection, and incident monitoring.
 
 Tools used:
 
@@ -518,7 +521,7 @@ Available documentation:
 
 Sprint 3 included troubleshooting the missing Python virtual environment package, verifying systemd restart behavior, and checking application startup after a virtual machine reboot.
 
-Sprint 4 will introduce controlled incident reports covering service failures, port conflicts, and reverse proxy or firewall configuration problems.
+Sprint 4 documented two controlled incidents: an API service outage (detected through HTTP 502) and an Nginx outage (detected through connection refusal), both manually recovered. Port conflict and reverse proxy or firewall misconfiguration scenarios were not performed.
 
 ## Security Considerations
 
