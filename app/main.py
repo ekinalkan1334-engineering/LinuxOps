@@ -1,4 +1,4 @@
-﻿from platform import python_version
+from platform import python_version
 
 from fastapi import FastAPI
 
